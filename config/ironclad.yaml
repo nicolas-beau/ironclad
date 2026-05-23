@@ -1,0 +1,12 @@
+ironclad:
+  mode: enforce
+  log_level: info
+  hermetic_builds: true
+
+signing:
+  method: cosign
+  transparency_log: true
+
+verification:
+  strict: true
+  rollback_on_failure: true
