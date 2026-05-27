@@ -1,0 +1,8 @@
+version: "3.8"
+services:
+  ironclad:
+    build: .
+    volumes:
+      - ./config:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
