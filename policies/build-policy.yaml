@@ -1,0 +1,24 @@
+# Build Security Policy
+name: "ironclad-build-policy"
+version: "1.0"
+
+rules:
+  - name: "hermetic-build"
+    description: "All builds must be hermetic"
+    check: "build.hermetic == true"
+    severity: critical
+
+  - name: "signed-artifacts"
+    description: "All artifacts must be signed"
+        check: "all(artifact.signed for artifact in build.artifacts)"
+    severity: critical
+
+  - name: "no-critical-vulns"
+    description: "No critical vulnerabilities in dependencies"
+    check: "scan.critical == 0"
+    severity: high
+
+  - name: "sbom-required"
+    description: "SBOM must be generated"
+    check: "sbom.exists()"
+    severity: medium

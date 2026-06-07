@@ -1,0 +1,19 @@
+# Deployment Security Policy
+name: "ironclad-deploy-policy"
+version: "1.0"
+
+rules:
+  - name: "verified-artifact"
+    description: "Artifacts must pass verification"
+    check: "verification.passed == true"
+    severity: critical
+
+  - name: "health-check-required"
+    description: "Deployments must pass health checks"
+    check: "deployment.status == healthy"
+    severity: critical
+
+  - name: "rollback-enabled"
+    description: "Auto-rollback must be enabled"
+    check: "deployment.rollback_on_failure == true"
+    severity: high
